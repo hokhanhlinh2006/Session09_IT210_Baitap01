@@ -1,0 +1,28 @@
+PHẦN 1 — PHÂN TÍCH “MẤT TRÍ NHỚ” GIỎ HÀNG
+Trace luồng chạy
+Người dùng gửi request đến /add-to-cart
+Hệ thống tạo giỏ hàng và lưu vào:
+request.setAttribute("myCart", cart)
+Sau đó controller trả về:
+redirect:/checkout
+ Vấn đề xảy ra
+redirect tạo ra một HTTP request hoàn toàn mới
+Dữ liệu lưu trong HttpServletRequest:
+ -Chỉ tồn tại trong 1 request duy nhất
+ -Không được giữ lại khi chuyển sang request mới
+Khi sang /checkout
+Hệ thống gọi:
+request.getAttribute("myCart")
+Nhưng:
+Đây là request mới
+Không có dữ liệu từ request cũ
+➡Kết quả:
+cart = null
+Giỏ hàng bị mất (size = 0)
+KẾT LUẬN
+Lỗi KHÔNG phải do code logic sai
+Mà do:
+ Sử dụng sai cơ chế lưu trữ (HttpServletRequest)
+ Kết hợp với redirect làm mất dữ liệu
+Lỗi xảy ra do sử dụng HttpServletRequest (request scope) để lưu giỏ hàng,
+ trong khi redirect tạo request mới nên dữ liệu bị mất.

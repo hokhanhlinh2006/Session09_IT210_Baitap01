@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Danh sách sản phẩm</title>
+</head>
+<body>
+
+<h2>Danh sách sản phẩm</h2>
+
+<form action="/add-to-cart" method="post">
+    <p>Product A</p>
+    <input type="hidden" name="productId" value="A">
+    <button type="submit">Thêm vào giỏ</button>
+</form>
+
+<form action="/add-to-cart" method="post">
+    <p>Product B</p>
+    <input type="hidden" name="productId" value="B">
+    <button type="submit">Thêm vào giỏ</button>
+</form>
+
+<br>
+<a href="/checkout-page">Đi đến thanh toán</a>
+
+</body>
+</html>

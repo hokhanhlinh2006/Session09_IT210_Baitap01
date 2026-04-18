@@ -1,0 +1,4 @@
+Phần 1 - Phân tích logic: Hãy dùng mắt đọc luồng chạy (trace code), giải thích ngắn gọn tại sao đoạn code trên lại gây ra hiện tượng
+"mất trí nhớ"? Lỗi do cơ chế của HttpServletRequest hay do lệnh redirect?
+Do HTTP là stateless, mỗi request là độc lập nên dữ liệu lưu trong HttpServletRequest chỉ tồn tại trong một request duy nhất; khi dùng
+redirect sẽ tạo ra request mới, làm mất toàn bộ dữ liệu cũ → gây ra hiện tượng “mất trí nhớ”.
